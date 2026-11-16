@@ -13,7 +13,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-09 | Deprecated | Jens Tirsvad Nielsen | S01 | Initial version | [5fefc13] |
 | 2026-11-09 | Deprecated | Jens Tirsvad Nielsen | AI as stand-in for S01 | Accepted after [RC-003] (autonomous, not independent) | [5fefc13] |
-| 2026-11-16 | Accepted | Jens Tirsvad Nielsen | AI as stand-in for S01 | Added the baseline gateway (MIL-004) with its schedule row, scope coverage, dependency, risk and Gantt entries; recorded the move of the end date, the domain and the open pull request #23 in the Planning Assumptions and Open Issues; set the domain to education; reviewed in autonomous mode, not independent | pending |
+| 2026-11-16 | Accepted | Jens Tirsvad Nielsen | AI as stand-in for S01 | Added the baseline gateway (MIL-004) with its schedule row, scope coverage, dependency, risk and Gantt entries; recorded the move of the end date, the domain and the open pull request #23 in the Planning Assumptions and Open Issues; set the domain to education; reviewed in autonomous mode, not independent | [060416d] |
 
 ---
 
@@ -101,3 +101,4 @@ A No-Go on a phase moves every later phase by the time needed to fix it; the end
 [RC-003]: ./sqa/reviews/rc-003-project-plan.md
 [5fefc13]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/057-blog-capstone-part-1/commit/5fefc139d1df1e190ba76b4efb57489eaed0c1c4
 [MIL-004]: ./milestones/mil-004-framework-baseline.md
+[060416d]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/057-blog-capstone-part-1/commit/060416d9a0529bba9a977e7cdf70fb2ddf94b6c6
