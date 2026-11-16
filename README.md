@@ -23,6 +23,9 @@ The assignment combines two lectures, "Multiline Statements with Jinja" and "URL
 | `src/` | The application, in the layers `domain`, `application`, `infrastructure` and `presentation`; constants are in `src/blog_capstone/constants.py` |
 | `tests/` | The pytest tests; they run without network access |
 | `docs/` | Project documents, screenshots and the wiki (English, Danish and Bahasa Malaysia) |
+| `framework/` | The SQA and QC framework (a git submodule) that the project documents follow |
+| `.editorconfig` | The editor settings of the framework baseline |
+| `.env.example` | Placeholders for the git host tokens that the framework scripts read; the program itself reads no setting from `.env` |
 
 Source comments use the Doxygen style inside PEP 257 docstrings; `Doxyfile` is in the repository root.
 
@@ -110,7 +113,7 @@ python -m pytest
 
 ## 📄 License
 
-GNU Affero General Public License v3.0, see [LICENSE](./LICENSE).
+GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later), see [LICENSE](./LICENSE).
 
 ## 🔗 Links
 
@@ -124,25 +127,19 @@ The documents a newcomer needs, in reading order.
 
 | Document | What it tells you |
 | --- | --- |
-| [AGENTS.md][agents] | The rules AI agents follow in this repository |
 | [Business Case][BC-001] | Why the project exists, its scope and success criteria |
 | [Stakeholder Analysis][SA-001] | Who is involved; the stakeholder IDs used for owners and reviewers |
 | [Project Plan][PP-001] | The gateways and their schedule |
 | [Milestones][milestones] | One document per gateway: Go/No-Go criteria and tasks |
 | [Artifact registry][registry] | Where each artifact type lives, the next version, the PO language and domain |
-| [Framework README][framework-readme] | The framework this project uses |
-| [Framework changelog][framework-changelog] | What changed in each framework release |
 
 ---
 
 [repository]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/057-blog-capstone-part-1
 [documentation]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/057-blog-capstone-part-1/wiki
 [issues]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/057-blog-capstone-part-1/issues
-[agents]: ./AGENTS.md
 [BC-001]: ./docs/business-case.md
 [SA-001]: ./docs/stakeholder-analysis.md
 [PP-001]: ./docs/project-plan.md
 [milestones]: ./docs/milestones/
 [registry]: ./docs/artifact-registry.md
-[framework-readme]: ./framework/README.md
-[framework-changelog]: ./framework/CHANGELOG.md

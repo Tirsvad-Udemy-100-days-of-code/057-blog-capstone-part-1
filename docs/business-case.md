@@ -4,15 +4,16 @@
 | Key | Value |
 | --- | --- |
 | ID | BC-001 |
-| CrossReference | [SA-001] |
+| CrossReference | [SA-001], [PP-001], [MIL-004] |
 | Language | en |
-| Domain | it |
+| Domain | education |
 
 ## Version History
 | Date | Status | Author | Reviewer | Change | Commit |
 | --- | --- | --- | --- | --- | --- |
 | 2026-11-09 | Deprecated | Jens Tirsvad Nielsen | S01 | Initial version | [5fefc13] |
-| 2026-11-09 | Accepted | Jens Tirsvad Nielsen | AI as stand-in for S01 | Accepted after [RC-001] (autonomous, not independent) | [5fefc13] |
+| 2026-11-09 | Deprecated | Jens Tirsvad Nielsen | AI as stand-in for S01 | Accepted after [RC-001] (autonomous, not independent) | [5fefc13] |
+| 2026-11-16 | Accepted | Jens Tirsvad Nielsen | AI as stand-in for S01 | Added objective 8, success criterion 8, a scope item, an out-of-scope item, a risk and two constraints for the baseline milestone MIL-004; set the domain to education; reviewed in autonomous mode, not independent | pending |
 
 ---
 
@@ -41,6 +42,7 @@ A small, well-structured reference solution with a screenshot per lecture step a
 5. Document how to create and use a local `.venv`, run the app and run the tests.
 6. Publish a README and a wiki in English, Danish and Bahasa Malaysia, each with a screenshot for every lecture step and an explanation of what the step teaches.
 7. Publish the repository with a description and topics.
+8. Bring the finished project to the common baseline of the framework: the adopted framework release, a README that lists only the documents of the repository, project URL metadata, the editor settings of the baseline and an `.env.example` in the framework's form ([MIL-004]).
 
 ## Scope
 
@@ -52,12 +54,14 @@ A small, well-structured reference solution with a screenshot per lecture step a
 - README from the framework template; wiki in `docs/wiki/` in `en`, `da` and `ms`.
 - Screenshots of each lecture step, taken in a Docker container.
 - Repository description and topics on the git host.
+- The baseline milestone [MIL-004]: the framework release, the README without the private framework files in its appendix, project URL metadata, `.editorconfig`, `.env.example`, review records and a review of the wiki. It changes no behaviour of the program.
 
 ### Out of Scope
 
 - Features beyond the assignment (database, authentication, editing posts, deployment).
 - Later course days (Day 58 onward).
 - Hosting the application.
+- Any change to `src/`, `tests/`, `docs/screenshots/`, `docs/images/` or the wiki pages in the baseline milestone [MIL-004]. That milestone starts no Flask server, takes no screenshot, starts no container and runs the tests only.
 - Using the `.env` file in the project: the tokens are for the Product Owner's and the agent's tooling only and are never read by, imported into or committed with the project.
 
 ## Expected Benefits
@@ -87,6 +91,7 @@ The project supports the Product Owner's learning goal in the bootcamp and the g
 | 5 | Documentation languages | README (en); wiki pages in en, da and ms with the same page set | `framework/scripts/check-languages.sh` and page list |
 | 6 | Screenshots | One screenshot per lecture step in the README and in every wiki language | File list under `docs/images/` |
 | 7 | Runtime dependencies | Only Flask and requests | `pyproject.toml` |
+| 8 | The baseline milestone is done (objective 8) | `framework/scripts/check-readme.sh`, `check-languages.sh` and `check-editorconfig.sh` exit with code 0, `python -m pytest` passes, 100 % of the continuous integration (CI) checks of the pull request of [MIL-004] pass | The script exit codes and the pull request status on the git host |
 
 ## Risks
 
@@ -97,6 +102,7 @@ The project supports the Product Owner's learning goal in the bootcamp and the g
 | Screenshots on the host desktop take the user's mouse and keyboard | Disturbs the user, breaks `gui-testing.md` | Take all screenshots in a Docker container |
 | Danish and Bahasa Malaysia translations are inaccurate | Misleading wiki text | English is authoritative; translations follow it page by page and are reviewed against it |
 | A token leaks into the repository | Credential exposure | `.env` is in `.gitignore`, is never read by project code, and no token is printed |
+| The documents of the baseline milestone [MIL-004] change documents that were accepted earlier, and an AI stand-in for S01 reviews them | A defect is missed because the review is not independent | Every review record of the baseline says `Mode: autonomous, not independent`, `src/` and `tests/` are not changed, the tests run before and after, and the end-of-run summary lists the reviews for challenge |
 
 ## Assumptions
 
@@ -114,6 +120,8 @@ The project supports the Product Owner's learning goal in the bootcamp and the g
 - Runtime dependencies kept to the minimum needed.
 - One branch and pull request per milestone; no code before its milestone is accepted.
 - Target duration: one week, 2026-11-09 to 2026-11-13 (assumed; the brief gives none).
+- The Product Owner (PO) language is English. The PO domain is education since [MIL-004] (it was IT until then; the documents that [MIL-004] does not change keep the domain `it`, see the Open Issues of [PP-001]).
+- The baseline milestone [MIL-004] starts 2026-11-16 and is finished within one week, by 2026-11-23. For that milestone only, an AI stand-in for S01 reviews and accepts the changed documents.
 
 ## Cost–Benefit Assessment
 
@@ -138,3 +146,5 @@ Proceed — the scope is small, the risks have mitigations and the result serves
 [SA-001]: ./stakeholder-analysis.md
 [RC-001]: ./sqa/reviews/rc-001-business-case.md
 [5fefc13]: https://git.tirsystem.com/Tirsvad-Udemy-100-days-of-code/057-blog-capstone-part-1/commit/5fefc139d1df1e190ba76b4efb57489eaed0c1c4
+[PP-001]: ./project-plan.md
+[MIL-004]: ./milestones/mil-004-framework-baseline.md
